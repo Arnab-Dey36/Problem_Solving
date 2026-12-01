@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <algorithm>
+#include <map>
 
 
 using namespace std;
@@ -41,5 +42,37 @@ int main()
     {
         cout << "The strings are not anagrams of each other." << endl;
     }
+
+
+
+    // use map to check anagram
+    /** Algorithm: 
+     * 1. Create two maps to store the frequency of each character in both strings.
+     * 2. Compare the two maps. If they are equal, then the original strings are anagrams; otherwise, they are not.
+     * 3. Time Complexity: O(n), where n is the length of the strings. And Space Complexity: O(1).
+    */
+
+    map<char, int> freq1;
+    map<char, int> freq2;
+
+    for (char c : str1)
+    {
+        freq1[c]++;
+    }
+    for (char c : str2)
+    {
+        freq2[c]++;
+    }
+
+    if (freq1 == freq2)
+    {
+        cout << "The strings are anagrams of each other." << endl;
+    }
+    else
+    {
+        cout << "The strings are not anagrams of each other." << endl;
+    }
+
+
     return 0;
 }
