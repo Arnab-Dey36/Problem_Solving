@@ -23,6 +23,12 @@ int main(){
     cout<<"Enter Value: ";
     cin>>n;
     
+    //For negative case handle
+    if(n<0){
+        cout<<"Factorial is not possible!!"<<endl;
+    }
+    
+
     cout<<factorialNumber(n);
 
     return 0;    
